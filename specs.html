@@ -22,11 +22,7 @@ header {
   padding: 20px 7%;
 }
 
-.logo {
-  font-size: 25px;
-  font-weight: 800;
-}
-
+.logo { font-size: 25px; font-weight: 800; }
 .logo span { color: #65c5ad; }
 
 .container {
@@ -35,10 +31,7 @@ header {
   padding: 0 20px 60px;
 }
 
-h1 {
-  font-size: 30px;
-  margin-bottom: 10px;
-}
+h1 { font-size: 30px; margin-bottom: 10px; }
 
 .subtitle {
   color: #64748b;
@@ -160,9 +153,7 @@ input:focus, select:focus {
   border-radius: 6px;
 }
 
-.remove-btn:hover {
-  background: #feecec;
-}
+.remove-btn:hover { background: #feecec; }
 
 .empty-message {
   text-align: center;
@@ -173,9 +164,7 @@ input:focus, select:focus {
   border-radius: 9px;
 }
 
-.certificate-search {
-  position: relative;
-}
+.certificate-search { position: relative; }
 
 .suggestions {
   display: none;
@@ -200,11 +189,7 @@ input:focus, select:focus {
 }
 
 .suggestion:last-child { border-bottom: none; }
-
-.suggestion:hover {
-  background: #f0f5ff;
-  color: #2563eb;
-}
+.suggestion:hover { background: #f0f5ff; color: #2563eb; }
 
 .no-result {
   padding: 15px;
@@ -273,88 +258,78 @@ footer {
 
 <div class="container">
 
-  <h1>내 스펙 관리</h1>
-  <p class="subtitle">
-    보유하고 있는 어학성적과 자격증을 등록하세요.<br>
-    입력한 정보는 현재 사용 중인 브라우저에 자동 저장됩니다.
+<h1>내 스펙 관리</h1>
+<p class="subtitle">
+  보유하고 있는 어학성적과 자격증을 등록하세요.<br>
+  입력한 정보는 현재 사용 중인 브라우저에 자동 저장됩니다.
+</p>
+
+<section class="section">
+  <h2 class="section-title">🌐 어학성적</h2>
+  <p class="description">
+    시험 종류를 선택하고 보유한 점수 또는 등급을 입력해 주세요.
   </p>
 
-  <!-- 어학성적 -->
-  <section class="section">
+  <div class="exam-form">
+    <div>
+      <label class="field-label" for="examType">시험 종류</label>
+      <select id="examType">
+        <option value="">시험 선택</option>
+        <option value="toeic">TOEIC (토익)</option>
+        <option value="toeicSpeaking">TOEIC Speaking (토익스피킹)</option>
+        <option value="opic">OPIc (오픽)</option>
+        <option value="teps">TEPS (텝스)</option>
+        <option value="tepsSpeaking">TEPS Speaking (텝스스피킹)</option>
+      </select>
+    </div>
 
-    <h2 class="section-title">🌐 어학성적</h2>
-    <p class="description">
-      시험 종류를 선택하고 보유한 점수 또는 등급을 입력해 주세요.
-    </p>
-
-    <div class="exam-form">
-
-      <div>
-        <label class="field-label" for="examType">시험 종류</label>
-        <select id="examType">
-          <option value="">시험 선택</option>
-          <option value="toeic">TOEIC (토익)</option>
-          <option value="toeicSpeaking">TOEIC Speaking (토익스피킹)</option>
-          <option value="opic">OPIc (오픽)</option>
-          <option value="teps">TEPS (텝스)</option>
-          <option value="tepsSpeaking">TEPS Speaking (텝스스피킹)</option>
-        </select>
+    <div>
+      <label class="field-label" for="examValue">점수 / 등급</label>
+      <div id="valueInputArea">
+        <input type="text" placeholder="먼저 시험을 선택하세요" disabled>
       </div>
-
-      <div>
-        <label class="field-label" for="examValue">점수 / 등급</label>
-        <div id="valueInputArea">
-          <input type="text" placeholder="먼저 시험을 선택하세요" disabled>
-        </div>
-      </div>
-
-      <button type="button" class="add-btn" id="addExamBtn">
-        + 추가
-      </button>
-
     </div>
 
-    <div class="score-list" id="scoreList">
-      <div class="empty-message">등록된 어학성적이 없습니다.</div>
-    </div>
-
-  </section>
-
-  <!-- 자격증 -->
-  <section class="section">
-
-    <h2 class="section-title">🏅 자격증</h2>
-    <p class="description">
-      자격증명을 검색한 후 목록에서 선택해 주세요.
-      여러 개의 자격증을 등록할 수 있습니다.
-    </p>
-
-    <div class="certificate-search">
-      <input
-        type="text"
-        id="certificateSearch"
-        placeholder="자격증명 검색 (예: 정보처리기사)"
-        autocomplete="off"
-      >
-      <div class="suggestions" id="suggestions"></div>
-    </div>
-
-    <div class="certificate-list" id="certificateList">
-      <div class="empty-message">아직 등록된 자격증이 없습니다.</div>
-    </div>
-
-  </section>
-
-  <div class="status" id="saveStatus" aria-live="polite"></div>
-
-  <div class="next-area">
-    <button class="next-btn" id="nextBtn" disabled>
-      다음 단계 →
+    <button type="button" class="add-btn" id="addExamBtn">
+      + 추가
     </button>
-    <p class="next-help" id="nextHelp">
-      어학성적 또는 자격증을 하나 이상 입력하면 다음 단계로 이동할 수 있습니다.
-    </p>
   </div>
+
+  <div class="score-list" id="scoreList">
+    <div class="empty-message">등록된 어학성적이 없습니다.</div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">🏅 자격증</h2>
+  <p class="description">
+    자격증명을 검색한 후 목록에서 선택해 주세요.
+    여러 개의 자격증을 등록할 수 있습니다.
+  </p>
+
+  <div class="certificate-search">
+    <input
+      type="text"
+      id="certificateSearch"
+      placeholder="자격증명 검색 (예: 정보처리기사)"
+      autocomplete="off"
+    >
+    <div class="suggestions" id="suggestions"></div>
+  </div>
+
+  <div class="certificate-list" id="certificateList">
+    <div class="empty-message">아직 등록된 자격증이 없습니다.</div>
+  </div>
+</section>
+
+<div class="status" id="saveStatus" aria-live="polite"></div>
+
+<div class="next-area">
+  <button class="next-btn" id="nextBtn" disabled>다음 단계 →</button>
+  <p class="next-help" id="nextHelp">
+    어학성적 또는 자격증을 하나 이상 입력하면 다음 단계로 이동할 수 있습니다.
+  </p>
+</div>
 
 </div>
 
@@ -363,7 +338,7 @@ footer {
 <script>
 const STORAGE_KEY = "gonglab_user_specs_v1";
 
-/* 시험 정보 */
+/* 시험별 입력 설정 */
 const examConfig = {
   toeic: {
     name: "TOEIC",
@@ -396,8 +371,11 @@ const examConfig = {
   },
   tepsSpeaking: {
     name: "TEPS Speaking",
-    type: "level",
-    levels: ["1+", "1", "2+", "2", "3+", "3", "4+", "4", "5"]
+    type: "score",
+    min: 0,
+    max: 100,
+    step: 1,
+    unit: "점"
   }
 };
 
@@ -428,10 +406,9 @@ const saveStatus = document.getElementById("saveStatus");
 const nextBtn = document.getElementById("nextBtn");
 const nextHelp = document.getElementById("nextHelp");
 
-/* 점수 입력창 변경 */
+/* 입력창 변경 */
 examType.addEventListener("change", function() {
   const config = examConfig[this.value];
-
   valueInputArea.innerHTML = "";
 
   if (!config) {
@@ -536,7 +513,7 @@ function removeExam(id) {
   saveData();
 }
 
-/* 어학성적 목록 표시 */
+/* 어학성적 표시 */
 function renderExams() {
   scoreList.innerHTML = "";
 
@@ -560,7 +537,7 @@ function renderExams() {
     const value = document.createElement("span");
     value.className = "item-value";
     value.textContent = item.type === "score"
-      ? `${item.value}${item.unit}`
+      ? `${item.value}${item.unit || "점"}`
       : `${item.value} 등급`;
 
     info.appendChild(name);
@@ -632,7 +609,7 @@ function removeCertificate(name) {
   saveData();
 }
 
-/* 자격증 목록 표시 */
+/* 자격증 표시 */
 function renderCertificates() {
   certificateList.innerHTML = "";
 
@@ -663,14 +640,14 @@ function renderCertificates() {
   });
 }
 
-/* 바깥 클릭 시 검색 결과 닫기 */
+/* 검색창 외부 클릭 시 닫기 */
 document.addEventListener("click", function(event) {
   if (!event.target.closest(".certificate-search")) {
     suggestions.style.display = "none";
   }
 });
 
-/* 저장 */
+/* 자동 저장 */
 function saveData() {
   const data = {
     languageScores: selectedExams,
@@ -694,799 +671,56 @@ function loadData() {
 
     if (!saved) return;
 
-    /* 새 형식의 어학성적 */
     if (Array.isArray(saved.languageScores)) {
-      selectedExams = saved.languageScores.filter(item =>
-        item &&
-        examConfig[item.id] &&
-        item.value !== undefined
-      );
-    }
+      selectedExams = saved.languageScores.filter(item => {
+        if (!item || !examConfig[item.id]) return false;
 
-    /* 기존 형식의 어학성적 마이그레이션 */
-    else if (saved.exams) {
-      Object.keys(examConfig).forEach(id => {
-        const value = saved.exams[id];
+        const config = examConfig[item.id];
 
-        if (value !== undefined && value !== null && String(value).trim() !== "") {
-          const config = examConfig[id];
+        if (config.type !== item.type) return false;
 
-          selectedExams.push({
-            id: id,
-            name: config.name,
-            value: String(value),
-            type: config.type,
-            unit: config.unit || ""
-          });
+        if (config.type === "score") {
+          const number = Number(item.value);
+          return Number.isFinite(number) &&
+            number >= config.min &&
+            number <= config.max &&
+            number % config.step === 0;
         }
+
+        return config.levels.includes(item.value);
       });
     }
 
-    if (Array.isArray(saved.certificates)) {
-      selectedCertificates = saved.certificates.filter(item =>
-        certificates.includes(item)
-      );
-    }
-
-  } catch(error) {
-    console.error("저장 데이터 불러오기 오류", error);
-  }
-
-  renderExams();
-  renderCertificates();
-  updateNextButton();
-}
-
-/* 다음 단계 버튼 */
-function updateNextButton() {
-  const canProceed =
-    selectedExams.length > 0 ||
-    selectedCertificates.length > 0;
-
-  nextBtn.disabled = !canProceed;
-
-  nextHelp.textContent = canProceed
-    ? "입력한 스펙을 확인했다면 다음 단계로 진행하세요."
-    : "어학성적 또는 자격증을 하나 이상 입력하면 다음 단계로 이동할 수 있습니다.";
-}
-
-nextBtn.addEventListener("click", function() {
-  saveData();
-
-  if (this.disabled) return;
-
-  alert("스펙 입력이 완료되었습니다.\n기업 선택 화면은 다음 단계에서 연결할 예정입니다.");
-});
-
-/* 최초 실행 */
-loadData();
-examType.dispatchEvent(new Event("change"));
-
-</script>
-
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>내 스펙 관리 | GongLab</title>
-
-<style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: #f5f7fb;
-  color: #202b3c;
-  font-family: Arial, "Noto Sans KR", sans-serif;
-}
-
-header {
-  background: #172b4d;
-  color: white;
-  padding: 20px 7%;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: 800;
-}
-
-.logo span { color: #65c5ad; }
-
-.container {
-  max-width: 850px;
-  margin: 40px auto;
-  padding: 0 20px 60px;
-}
-
-h1 {
-  font-size: 30px;
-  margin-bottom: 10px;
-}
-
-.subtitle {
-  color: #64748b;
-  line-height: 1.6;
-  margin-bottom: 35px;
-}
-
-.section {
-  background: white;
-  padding: 28px;
-  border-radius: 15px;
-  border: 1px solid #e5eaf1;
-  margin-bottom: 22px;
-}
-
-.section-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 21px;
-  font-weight: 750;
-  margin: 0 0 8px;
-}
-
-.description {
-  color: #8490a1;
-  font-size: 13px;
-  margin-bottom: 22px;
-}
-
-input, select {
-  width: 100%;
-  padding: 12px 13px;
-  border: 1px solid #dce2eb;
-  border-radius: 9px;
-  background: white;
-  font-size: 15px;
-  color: #263449;
-  outline: none;
-}
-
-input:focus, select:focus {
-  border-color: #4b83d5;
-  box-shadow: 0 0 0 3px #4b83d51a;
-}
-
-.exam-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  gap: 10px;
-  align-items: end;
-}
-
-.field-label {
-  display: block;
-  font-size: 12px;
-  color: #64748b;
-  margin-bottom: 7px;
-}
-
-.add-btn {
-  border: none;
-  background: #2563eb;
-  color: white;
-  padding: 12px 20px;
-  border-radius: 9px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.add-btn:hover { background: #1d4ed8; }
-
-.score-list, .certificate-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.score-item, .certificate-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: #f5f8fc;
-  border: 1px solid #e6ebf2;
-  padding: 15px;
-  border-radius: 10px;
-}
-
-.item-info {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.item-name {
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.item-value {
-  font-size: 13px;
-  color: #64748b;
-}
-
-.remove-btn {
-  flex-shrink: 0;
-  border: none;
-  background: transparent;
-  color: #e5484d;
-  font-size: 25px;
-  font-weight: 500;
-  line-height: 1;
-  cursor: pointer;
-  padding: 3px 7px;
-  border-radius: 6px;
-}
-
-.remove-btn:hover {
-  background: #feecec;
-}
-
-.empty-message {
-  text-align: center;
-  color: #a0aaba;
-  font-size: 13px;
-  padding: 22px 10px;
-  background: #f8fafc;
-  border-radius: 9px;
-}
-
-.certificate-search {
-  position: relative;
-}
-
-.suggestions {
-  display: none;
-  position: absolute;
-  top: calc(100% + 5px);
-  left: 0;
-  right: 0;
-  background: white;
-  border: 1px solid #dce2eb;
-  border-radius: 10px;
-  box-shadow: 0 8px 25px #172b4d18;
-  z-index: 10;
-  max-height: 230px;
-  overflow-y: auto;
-}
-
-.suggestion {
-  padding: 13px 15px;
-  cursor: pointer;
-  font-size: 14px;
-  border-bottom: 1px solid #f0f2f6;
-}
-
-.suggestion:last-child { border-bottom: none; }
-
-.suggestion:hover {
-  background: #f0f5ff;
-  color: #2563eb;
-}
-
-.no-result {
-  padding: 15px;
-  color: #94a3b8;
-  font-size: 13px;
-}
-
-.status {
-  color: #16a078;
-  font-size: 12px;
-  margin-top: 12px;
-  min-height: 16px;
-}
-
-.next-area {
-  text-align: center;
-  margin-top: 35px;
-}
-
-.next-btn {
-  width: 100%;
-  padding: 17px;
-  border: none;
-  border-radius: 11px;
-  background: #2563eb;
-  color: white;
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.next-btn:disabled {
-  background: #cbd5e1;
-  color: #64748b;
-  cursor: not-allowed;
-}
-
-.next-help {
-  color: #94a3b8;
-  font-size: 12px;
-  margin-top: 12px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #94a3b8;
-  font-size: 12px;
-}
-
-@media(max-width:600px) {
-  .container { margin-top: 25px; }
-  .section { padding: 20px 16px; }
-  h1 { font-size: 25px; }
-  .exam-form { grid-template-columns: 1fr; }
-  .add-btn { width: 100%; }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <div class="logo">Gong<span>Lab</span></div>
-</header>
-
-<div class="container">
-
-  <h1>내 스펙 관리</h1>
-  <p class="subtitle">
-    보유하고 있는 어학성적과 자격증을 등록하세요.<br>
-    입력한 정보는 현재 사용 중인 브라우저에 자동 저장됩니다.
-  </p>
-
-  <!-- 어학성적 -->
-  <section class="section">
-
-    <h2 class="section-title">🌐 어학성적</h2>
-    <p class="description">
-      시험 종류를 선택하고 보유한 점수 또는 등급을 입력해 주세요.
-    </p>
-
-    <div class="exam-form">
-
-      <div>
-        <label class="field-label" for="examType">시험 종류</label>
-        <select id="examType">
-          <option value="">시험 선택</option>
-          <option value="toeic">TOEIC (토익)</option>
-          <option value="toeicSpeaking">TOEIC Speaking (토익스피킹)</option>
-          <option value="opic">OPIc (오픽)</option>
-          <option value="teps">TEPS (텝스)</option>
-          <option value="tepsSpeaking">TEPS Speaking (텝스스피킹)</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="field-label" for="examValue">점수 / 등급</label>
-        <div id="valueInputArea">
-          <input type="text" placeholder="먼저 시험을 선택하세요" disabled>
-        </div>
-      </div>
-
-      <button type="button" class="add-btn" id="addExamBtn">
-        + 추가
-      </button>
-
-    </div>
-
-    <div class="score-list" id="scoreList">
-      <div class="empty-message">등록된 어학성적이 없습니다.</div>
-    </div>
-
-  </section>
-
-  <!-- 자격증 -->
-  <section class="section">
-
-    <h2 class="section-title">🏅 자격증</h2>
-    <p class="description">
-      자격증명을 검색한 후 목록에서 선택해 주세요.
-      여러 개의 자격증을 등록할 수 있습니다.
-    </p>
-
-    <div class="certificate-search">
-      <input
-        type="text"
-        id="certificateSearch"
-        placeholder="자격증명 검색 (예: 정보처리기사)"
-        autocomplete="off"
-      >
-      <div class="suggestions" id="suggestions"></div>
-    </div>
-
-    <div class="certificate-list" id="certificateList">
-      <div class="empty-message">아직 등록된 자격증이 없습니다.</div>
-    </div>
-
-  </section>
-
-  <div class="status" id="saveStatus" aria-live="polite"></div>
-
-  <div class="next-area">
-    <button class="next-btn" id="nextBtn" disabled>
-      다음 단계 →
-    </button>
-    <p class="next-help" id="nextHelp">
-      어학성적 또는 자격증을 하나 이상 입력하면 다음 단계로 이동할 수 있습니다.
-    </p>
-  </div>
-
-</div>
-
-<footer>GongLab · 공기업 취업 연구소</footer>
-
-<script>
-const STORAGE_KEY = "gonglab_user_specs_v1";
-
-/* 시험 정보 */
-const examConfig = {
-  toeic: {
-    name: "TOEIC",
-    type: "score",
-    min: 0,
-    max: 990,
-    step: 5,
-    unit: "점"
-  },
-  toeicSpeaking: {
-    name: "TOEIC Speaking",
-    type: "score",
-    min: 0,
-    max: 200,
-    step: 10,
-    unit: "점"
-  },
-  opic: {
-    name: "OPIc",
-    type: "level",
-    levels: ["NL", "NM", "NH", "IL", "IM1", "IM2", "IM3", "IH", "AL"]
-  },
-  teps: {
-    name: "TEPS",
-    type: "score",
-    min: 0,
-    max: 600,
-    step: 1,
-    unit: "점"
-  },
-  tepsSpeaking: {
-    name: "TEPS Speaking",
-    type: "level",
-    levels: ["1+", "1", "2+", "2", "3+", "3", "4+", "4", "5"]
-  }
-};
-
-/* 자격증 목록 */
-const certificates = [
-  "한국사능력검정시험 1급",
-  "한국사능력검정시험 2급",
-  "컴퓨터활용능력 1급",
-  "컴퓨터활용능력 2급",
-  "정보처리기사",
-  "정보처리산업기사",
-  "사무자동화산업기사"
-];
-
-let selectedExams = [];
-let selectedCertificates = [];
-
-const examType = document.getElementById("examType");
-const valueInputArea = document.getElementById("valueInputArea");
-const addExamBtn = document.getElementById("addExamBtn");
-const scoreList = document.getElementById("scoreList");
-
-const searchInput = document.getElementById("certificateSearch");
-const suggestions = document.getElementById("suggestions");
-const certificateList = document.getElementById("certificateList");
-
-const saveStatus = document.getElementById("saveStatus");
-const nextBtn = document.getElementById("nextBtn");
-const nextHelp = document.getElementById("nextHelp");
-
-/* 점수 입력창 변경 */
-examType.addEventListener("change", function() {
-  const config = examConfig[this.value];
-
-  valueInputArea.innerHTML = "";
-
-  if (!config) {
-    const input = document.createElement("input");
-    input.type = "text";
-    input.placeholder = "먼저 시험을 선택하세요";
-    input.disabled = true;
-    valueInputArea.appendChild(input);
-    return;
-  }
-
-  if (config.type === "score") {
-    const input = document.createElement("input");
-    input.type = "number";
-    input.id = "examValue";
-    input.min = config.min;
-    input.max = config.max;
-    input.step = config.step;
-    input.placeholder = `${config.min}~${config.max}점`;
-    valueInputArea.appendChild(input);
-  } else {
-    const select = document.createElement("select");
-    select.id = "examValue";
-
-    const first = document.createElement("option");
-    first.value = "";
-    first.textContent = "등급 선택";
-    select.appendChild(first);
-
-    config.levels.forEach(level => {
-      const option = document.createElement("option");
-      option.value = level;
-      option.textContent = level;
-      select.appendChild(option);
-    });
-
-    valueInputArea.appendChild(select);
-  }
-});
-
-/* 어학성적 추가 */
-addExamBtn.addEventListener("click", function() {
-  const id = examType.value;
-  const config = examConfig[id];
-  const valueInput = document.getElementById("examValue");
-
-  if (!config || !valueInput) {
-    alert("시험 종류를 먼저 선택해 주세요.");
-    return;
-  }
-
-  const value = valueInput.value.trim();
-
-  if (value === "") {
-    alert("점수 또는 등급을 입력해 주세요.");
-    valueInput.focus();
-    return;
-  }
-
-  if (config.type === "score") {
-    const number = Number(value);
-
-    if (
-      !Number.isFinite(number) ||
-      number < config.min ||
-      number > config.max ||
-      number % config.step !== 0
-    ) {
-      alert(`올바른 점수를 입력해 주세요. (${config.min}~${config.max}, ${config.step}점 단위)`);
-      valueInput.focus();
-      return;
-    }
-  } else if (!config.levels.includes(value)) {
-    alert("올바른 등급을 선택해 주세요.");
-    return;
-  }
-
-  if (selectedExams.some(item => item.id === id)) {
-    alert("이미 등록된 시험입니다. 기존 항목을 삭제한 후 다시 등록해 주세요.");
-    return;
-  }
-
-  selectedExams.push({
-    id: id,
-    name: config.name,
-    value: value,
-    type: config.type,
-    unit: config.unit || ""
-  });
-
-  examType.value = "";
-  examType.dispatchEvent(new Event("change"));
-
-  renderExams();
-  saveData();
-});
-
-/* 어학성적 삭제 */
-function removeExam(id) {
-  selectedExams = selectedExams.filter(item => item.id !== id);
-  renderExams();
-  saveData();
-}
-
-/* 어학성적 목록 표시 */
-function renderExams() {
-  scoreList.innerHTML = "";
-
-  if (selectedExams.length === 0) {
-    scoreList.innerHTML =
-      '<div class="empty-message">등록된 어학성적이 없습니다.</div>';
-    return;
-  }
-
-  selectedExams.forEach(item => {
-    const row = document.createElement("div");
-    row.className = "score-item";
-
-    const info = document.createElement("div");
-    info.className = "item-info";
-
-    const name = document.createElement("span");
-    name.className = "item-name";
-    name.textContent = item.name;
-
-    const value = document.createElement("span");
-    value.className = "item-value";
-    value.textContent = item.type === "score"
-      ? `${item.value}${item.unit}`
-      : `${item.value} 등급`;
-
-    info.appendChild(name);
-    info.appendChild(value);
-
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "remove-btn";
-    remove.textContent = "×";
-    remove.setAttribute("aria-label", item.name + " 삭제");
-    remove.addEventListener("click", () => removeExam(item.id));
-
-    row.appendChild(info);
-    row.appendChild(remove);
-    scoreList.appendChild(row);
-  });
-}
-
-/* 자격증 검색 */
-searchInput.addEventListener("input", function() {
-  const query = this.value.trim().toLowerCase();
-  suggestions.innerHTML = "";
-
-  if (!query) {
-    suggestions.style.display = "none";
-    return;
-  }
-
-  const results = certificates.filter(name =>
-    name.toLowerCase().includes(query) &&
-    !selectedCertificates.includes(name)
-  );
-
-  if (results.length === 0) {
-    suggestions.innerHTML =
-      '<div class="no-result">일치하는 자격증이 없습니다.</div>';
-  } else {
-    results.forEach(name => {
-      const item = document.createElement("div");
-      item.className = "suggestion";
-      item.textContent = name;
-      item.addEventListener("click", () => addCertificate(name));
-      suggestions.appendChild(item);
-    });
-  }
-
-  suggestions.style.display = "block";
-});
-
-/* 자격증 추가 */
-function addCertificate(name) {
-  if (!certificates.includes(name) || selectedCertificates.includes(name)) {
-    return;
-  }
-
-  selectedCertificates.push(name);
-  searchInput.value = "";
-  suggestions.style.display = "none";
-
-  renderCertificates();
-  saveData();
-  searchInput.focus();
-}
-
-/* 자격증 삭제 */
-function removeCertificate(name) {
-  selectedCertificates = selectedCertificates.filter(item => item !== name);
-  renderCertificates();
-  saveData();
-}
-
-/* 자격증 목록 표시 */
-function renderCertificates() {
-  certificateList.innerHTML = "";
-
-  if (selectedCertificates.length === 0) {
-    certificateList.innerHTML =
-      '<div class="empty-message">아직 등록된 자격증이 없습니다.</div>';
-    return;
-  }
-
-  selectedCertificates.forEach(name => {
-    const row = document.createElement("div");
-    row.className = "certificate-item";
-
-    const title = document.createElement("span");
-    title.className = "item-name";
-    title.textContent = name;
-
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "remove-btn";
-    remove.textContent = "×";
-    remove.setAttribute("aria-label", name + " 삭제");
-    remove.addEventListener("click", () => removeCertificate(name));
-
-    row.appendChild(title);
-    row.appendChild(remove);
-    certificateList.appendChild(row);
-  });
-}
-
-/* 바깥 클릭 시 검색 결과 닫기 */
-document.addEventListener("click", function(event) {
-  if (!event.target.closest(".certificate-search")) {
-    suggestions.style.display = "none";
-  }
-});
-
-/* 저장 */
-function saveData() {
-  const data = {
-    languageScores: selectedExams,
-    certificates: selectedCertificates
-  };
-
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    saveStatus.textContent = "✓ 입력 내용이 자동 저장되었습니다.";
-  } catch(error) {
-    saveStatus.textContent = "저장에 실패했습니다. 브라우저 저장공간을 확인해 주세요.";
-  }
-
-  updateNextButton();
-}
-
-/* 기존 데이터 불러오기 */
-function loadData() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-
-    if (!saved) return;
-
-    /* 새 형식의 어학성적 */
-    if (Array.isArray(saved.languageScores)) {
-      selectedExams = saved.languageScores.filter(item =>
-        item &&
-        examConfig[item.id] &&
-        item.value !== undefined
-      );
-    }
-
-    /* 기존 형식의 어학성적 마이그레이션 */
+    /* 최초 버전 데이터 호환 */
     else if (saved.exams) {
       Object.keys(examConfig).forEach(id => {
         const value = saved.exams[id];
+        const config = examConfig[id];
 
-        if (value !== undefined && value !== null && String(value).trim() !== "") {
-          const config = examConfig[id];
-
-          selectedExams.push({
-            id: id,
-            name: config.name,
-            value: String(value),
-            type: config.type,
-            unit: config.unit || ""
-          });
+        if (value === undefined || value === null || String(value).trim() === "") {
+          return;
         }
+
+        if (config.type === "score") {
+          const number = Number(value);
+
+          if (
+            !Number.isFinite(number) ||
+            number < config.min ||
+            number > config.max ||
+            number % config.step !== 0
+          ) return;
+        } else if (!config.levels.includes(value)) {
+          return;
+        }
+
+        selectedExams.push({
+          id: id,
+          name: config.name,
+          value: String(value),
+          type: config.type,
+          unit: config.unit || ""
+        });
       });
     }
 
