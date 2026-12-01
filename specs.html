@@ -78,18 +78,24 @@ input:focus, select:focus {
   box-shadow: 0 0 0 3px #4b83d51a;
 }
 
-.exam-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  gap: 10px;
-  align-items: end;
-}
-
 .field-label {
   display: block;
   font-size: 12px;
   color: #64748b;
   margin-bottom: 7px;
+}
+
+.job-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.exam-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+  align-items: end;
 }
 
 .add-btn {
@@ -244,7 +250,7 @@ footer {
   .container { margin-top: 25px; }
   .section { padding: 20px 16px; }
   h1 { font-size: 25px; }
-  .exam-form { grid-template-columns: 1fr; }
+  .job-form, .exam-form { grid-template-columns: 1fr; }
   .add-btn { width: 100%; }
 }
 </style>
@@ -260,10 +266,37 @@ footer {
 
 <h1>내 스펙 관리</h1>
 <p class="subtitle">
-  보유하고 있는 어학성적과 자격증을 등록하세요.<br>
+  지원 직렬과 보유하고 있는 어학성적 및 자격증을 등록하세요.<br>
   입력한 정보는 현재 사용 중인 브라우저에 자동 저장됩니다.
 </p>
 
+<!-- 직군 및 직렬 선택 -->
+<section class="section">
+  <h2 class="section-title">🎯 지원 직렬</h2>
+  <p class="description">
+    본인이 지원하려는 직군과 직렬을 선택해 주세요.
+  </p>
+
+  <div class="job-form">
+    <div>
+      <label class="field-label" for="jobGroup">직군</label>
+      <select id="jobGroup">
+        <option value="">직군 선택</option>
+        <option value="사무">사무</option>
+        <option value="기술">기술</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="field-label" for="jobMajor">직렬</label>
+      <select id="jobMajor" disabled>
+        <option value="">먼저 직군을 선택하세요</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<!-- 어학성적 -->
 <section class="section">
   <h2 class="section-title">🌐 어학성적</h2>
   <p class="description">
@@ -290,9 +323,7 @@ footer {
       </div>
     </div>
 
-    <button type="button" class="add-btn" id="addExamBtn">
-      + 추가
-    </button>
+    <button type="button" class="add-btn" id="addExamBtn">+ 추가</button>
   </div>
 
   <div class="score-list" id="scoreList">
@@ -300,6 +331,7 @@ footer {
   </div>
 </section>
 
+<!-- 자격증 -->
 <section class="section">
   <h2 class="section-title">🏅 자격증</h2>
   <p class="description">
@@ -327,7 +359,7 @@ footer {
 <div class="next-area">
   <button class="next-btn" id="nextBtn" disabled>다음 단계 →</button>
   <p class="next-help" id="nextHelp">
-    어학성적 또는 자격증을 하나 이상 입력하면 다음 단계로 이동할 수 있습니다.
+    직군, 직렬 및 스펙을 입력하면 다음 단계로 이동할 수 있습니다.
   </p>
 </div>
 
@@ -337,6 +369,12 @@ footer {
 
 <script>
 const STORAGE_KEY = "gonglab_user_specs_v1";
+
+/* 직군별 직렬 */
+const majors = {
+  "사무": ["경영", "경제", "회계"],
+  "기술": ["기계", "전기", "화공", "토목", "건축", "전산"]
+};
 
 /* 시험별 입력 설정 */
 const examConfig = {
@@ -393,6 +431,9 @@ const certificates = [
 let selectedExams = [];
 let selectedCertificates = [];
 
+const jobGroup = document.getElementById("jobGroup");
+const jobMajor = document.getElementById("jobMajor");
+
 const examType = document.getElementById("examType");
 const valueInputArea = document.getElementById("valueInputArea");
 const addExamBtn = document.getElementById("addExamBtn");
@@ -406,7 +447,38 @@ const saveStatus = document.getElementById("saveStatus");
 const nextBtn = document.getElementById("nextBtn");
 const nextHelp = document.getElementById("nextHelp");
 
-/* 입력창 변경 */
+/* 직군 선택 시 직렬 목록 변경 */
+jobGroup.addEventListener("change", function() {
+  const group = this.value;
+
+  jobMajor.innerHTML = "";
+
+  if (!group) {
+    jobMajor.disabled = true;
+    jobMajor.innerHTML = '<option value="">먼저 직군을 선택하세요</option>';
+  } else {
+    jobMajor.disabled = false;
+
+    const first = document.createElement("option");
+    first.value = "";
+    first.textContent = "직렬 선택";
+    jobMajor.appendChild(first);
+
+    majors[group].forEach(name => {
+      const option = document.createElement("option");
+      option.value = name;
+      option.textContent = name;
+      jobMajor.appendChild(option);
+    });
+  }
+
+  saveData();
+});
+
+/* 직렬 선택 */
+jobMajor.addEventListener("change", saveData);
+
+/* 시험 입력창 변경 */
 examType.addEventListener("change", function() {
   const config = examConfig[this.value];
   valueInputArea.innerHTML = "";
@@ -650,6 +722,8 @@ document.addEventListener("click", function(event) {
 /* 자동 저장 */
 function saveData() {
   const data = {
+    jobGroup: jobGroup.value,
+    jobMajor: jobMajor.value,
     languageScores: selectedExams,
     certificates: selectedCertificates
   };
@@ -669,8 +743,24 @@ function loadData() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
 
-    if (!saved) return;
+    if (!saved) {
+      renderExams();
+      renderCertificates();
+      updateNextButton();
+      return;
+    }
 
+    /* 직군 및 직렬 복원 */
+    if (saved.jobGroup && majors[saved.jobGroup]) {
+      jobGroup.value = saved.jobGroup;
+      jobGroup.dispatchEvent(new Event("change"));
+
+      if (majors[saved.jobGroup].includes(saved.jobMajor)) {
+        jobMajor.value = saved.jobMajor;
+      }
+    }
+
+    /* 새 형식의 어학성적 */
     if (Array.isArray(saved.languageScores)) {
       selectedExams = saved.languageScores.filter(item => {
         if (!item || !examConfig[item.id]) return false;
@@ -691,7 +781,7 @@ function loadData() {
       });
     }
 
-    /* 최초 버전 데이터 호환 */
+    /* 이전 형식의 어학성적 호환 */
     else if (saved.exams) {
       Object.keys(examConfig).forEach(id => {
         const value = saved.exams[id];
@@ -741,15 +831,23 @@ function loadData() {
 
 /* 다음 단계 버튼 */
 function updateNextButton() {
-  const canProceed =
+  const hasJob = jobGroup.value !== "" && jobMajor.value !== "";
+
+  const hasSpecs =
     selectedExams.length > 0 ||
     selectedCertificates.length > 0;
 
+  const canProceed = hasJob && hasSpecs;
+
   nextBtn.disabled = !canProceed;
 
-  nextHelp.textContent = canProceed
-    ? "입력한 스펙을 확인했다면 다음 단계로 진행하세요."
-    : "어학성적 또는 자격증을 하나 이상 입력하면 다음 단계로 이동할 수 있습니다.";
+  if (!hasJob) {
+    nextHelp.textContent = "직군과 직렬을 먼저 선택해 주세요.";
+  } else if (!hasSpecs) {
+    nextHelp.textContent = "어학성적 또는 자격증을 하나 이상 입력해 주세요.";
+  } else {
+    nextHelp.textContent = "입력한 정보를 확인했다면 다음 단계로 진행하세요.";
+  }
 }
 
 nextBtn.addEventListener("click", function() {
