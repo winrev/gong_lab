@@ -22,7 +22,16 @@ header {
   padding: 20px 7%;
 }
 
-.logo { font-size: 25px; font-weight: 800; }
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.logo a {
+  color: white;
+  text-decoration: none;
+}
+
 .logo span { color: #65c5ad; }
 
 .container {
@@ -132,17 +141,19 @@ input:focus, select:focus {
 
 .item-info {
   display: flex;
-  flex-direction: column;
-  gap: 5px;
+  align-items: center;
+  flex-direction: row;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .item-name {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
 }
 
 .item-value {
-  font-size: 13px;
+  font-size: 15px;
   color: #64748b;
 }
 
@@ -259,7 +270,9 @@ footer {
 <body>
 
 <header>
-  <div class="logo">Gong<span>Lab</span></div>
+  <div class="logo">
+    <a href="index.html">Gong<span>Lab</span></a>
+  </div>
 </header>
 
 <div class="container">
@@ -270,9 +283,8 @@ footer {
   입력한 정보는 현재 사용 중인 브라우저에 자동 저장됩니다.
 </p>
 
-<!-- 직군 및 직렬 선택 -->
 <section class="section">
-  <h2 class="section-title">🎯 지원 직렬</h2>
+  <h2 class="section-title">지원 직렬</h2>
   <p class="description">
     본인이 지원하려는 직군과 직렬을 선택해 주세요.
   </p>
@@ -296,9 +308,8 @@ footer {
   </div>
 </section>
 
-<!-- 어학성적 -->
 <section class="section">
-  <h2 class="section-title">🌐 어학성적</h2>
+  <h2 class="section-title">어학성적</h2>
   <p class="description">
     시험 종류를 선택하고 보유한 점수 또는 등급을 입력해 주세요.
   </p>
@@ -331,9 +342,8 @@ footer {
   </div>
 </section>
 
-<!-- 자격증 -->
 <section class="section">
-  <h2 class="section-title">🏅 자격증</h2>
+  <h2 class="section-title">자격증</h2>
   <p class="description">
     자격증명을 검색한 후 목록에서 선택해 주세요.
     여러 개의 자격증을 등록할 수 있습니다.
@@ -370,13 +380,11 @@ footer {
 <script>
 const STORAGE_KEY = "gonglab_user_specs_v1";
 
-/* 직군별 직렬 */
 const majors = {
   "사무": ["경영", "경제", "회계"],
   "기술": ["기계", "전기", "화공", "토목", "건축", "전산"]
 };
 
-/* 시험별 입력 설정 */
 const examConfig = {
   toeic: {
     name: "TOEIC",
@@ -417,7 +425,6 @@ const examConfig = {
   }
 };
 
-/* 자격증 목록 */
 const certificates = [
   "한국사능력검정시험 1급",
   "한국사능력검정시험 2급",
@@ -447,7 +454,6 @@ const saveStatus = document.getElementById("saveStatus");
 const nextBtn = document.getElementById("nextBtn");
 const nextHelp = document.getElementById("nextHelp");
 
-/* 직군 선택 시 직렬 목록 변경 */
 jobGroup.addEventListener("change", function() {
   const group = this.value;
 
@@ -475,10 +481,8 @@ jobGroup.addEventListener("change", function() {
   saveData();
 });
 
-/* 직렬 선택 */
 jobMajor.addEventListener("change", saveData);
 
-/* 시험 입력창 변경 */
 examType.addEventListener("change", function() {
   const config = examConfig[this.value];
   valueInputArea.innerHTML = "";
@@ -521,7 +525,6 @@ examType.addEventListener("change", function() {
   }
 });
 
-/* 어학성적 추가 */
 addExamBtn.addEventListener("click", function() {
   const id = examType.value;
   const config = examConfig[id];
@@ -578,14 +581,12 @@ addExamBtn.addEventListener("click", function() {
   saveData();
 });
 
-/* 어학성적 삭제 */
 function removeExam(id) {
   selectedExams = selectedExams.filter(item => item.id !== id);
   renderExams();
   saveData();
 }
 
-/* 어학성적 표시 */
 function renderExams() {
   scoreList.innerHTML = "";
 
@@ -628,7 +629,6 @@ function renderExams() {
   });
 }
 
-/* 자격증 검색 */
 searchInput.addEventListener("input", function() {
   const query = this.value.trim().toLowerCase();
   suggestions.innerHTML = "";
@@ -659,7 +659,6 @@ searchInput.addEventListener("input", function() {
   suggestions.style.display = "block";
 });
 
-/* 자격증 추가 */
 function addCertificate(name) {
   if (!certificates.includes(name) || selectedCertificates.includes(name)) {
     return;
@@ -674,14 +673,12 @@ function addCertificate(name) {
   searchInput.focus();
 }
 
-/* 자격증 삭제 */
 function removeCertificate(name) {
   selectedCertificates = selectedCertificates.filter(item => item !== name);
   renderCertificates();
   saveData();
 }
 
-/* 자격증 표시 */
 function renderCertificates() {
   certificateList.innerHTML = "";
 
@@ -712,14 +709,12 @@ function renderCertificates() {
   });
 }
 
-/* 검색창 외부 클릭 시 닫기 */
 document.addEventListener("click", function(event) {
   if (!event.target.closest(".certificate-search")) {
     suggestions.style.display = "none";
   }
 });
 
-/* 자동 저장 */
 function saveData() {
   const data = {
     jobGroup: jobGroup.value,
@@ -738,7 +733,6 @@ function saveData() {
   updateNextButton();
 }
 
-/* 기존 데이터 불러오기 */
 function loadData() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -750,7 +744,6 @@ function loadData() {
       return;
     }
 
-    /* 직군 및 직렬 복원 */
     if (saved.jobGroup && majors[saved.jobGroup]) {
       jobGroup.value = saved.jobGroup;
       jobGroup.dispatchEvent(new Event("change"));
@@ -760,7 +753,6 @@ function loadData() {
       }
     }
 
-    /* 새 형식의 어학성적 */
     if (Array.isArray(saved.languageScores)) {
       selectedExams = saved.languageScores.filter(item => {
         if (!item || !examConfig[item.id]) return false;
@@ -779,10 +771,7 @@ function loadData() {
 
         return config.levels.includes(item.value);
       });
-    }
-
-    /* 이전 형식의 어학성적 호환 */
-    else if (saved.exams) {
+    } else if (saved.exams) {
       Object.keys(examConfig).forEach(id => {
         const value = saved.exams[id];
         const config = examConfig[id];
@@ -829,7 +818,6 @@ function loadData() {
   updateNextButton();
 }
 
-/* 다음 단계 버튼 */
 function updateNextButton() {
   const hasJob = jobGroup.value !== "" && jobMajor.value !== "";
 
@@ -858,10 +846,8 @@ nextBtn.addEventListener("click", function() {
   alert("스펙 입력이 완료되었습니다.\n기업 선택 화면은 다음 단계에서 연결할 예정입니다.");
 });
 
-/* 최초 실행 */
 loadData();
 examType.dispatchEvent(new Event("change"));
-
 </script>
 
 </body>
