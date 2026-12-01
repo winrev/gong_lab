@@ -4,128 +4,169 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GongLab | 공기업 취업 연구소</title>
+  <title>GongLab - 공기업 취업 연구소</title>
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
       background: #f5f7fb;
-      color: #202b3c;
+      color: #222;
     }
+
     header {
       background: #172b4d;
       color: white;
-      padding: 22px 7%;
+      padding: 25px 20px;
     }
-    .logo { font-size: 25px; font-weight: 800; }
-    .logo span { color: #65c5ad; }
-    .hero {
-      background: #172b4d;
-      color: white;
-      padding: 65px 7% 75px;
+
+    .header-inner {
+      max-width: 1000px;
+      margin: auto;
     }
-    .hero h1 { font-size: 36px; margin: 0 0 15px; }
-    .hero p { color: #cbd5e1; line-height: 1.8; }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      color: #d5deeb;
+    }
+
     main {
-      max-width: 1100px;
-      margin: -25px auto 60px;
+      max-width: 1000px;
+      margin: 40px auto;
       padding: 0 20px;
     }
-    .section-title { margin: 35px 0 18px; }
+
+    .intro {
+      margin-bottom: 30px;
+    }
+
+    .intro h2 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .intro p {
+      color: #666;
+      line-height: 1.6;
+    }
+
     .cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
+
     .card {
+      display: block;
       background: white;
       padding: 25px;
       border-radius: 14px;
-      border: 1px solid #e5eaf1;
-      box-shadow: 0 4px 15px #172b4d0a;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
-    .card h3 { margin-top: 0; }
-    .card p { color: #64748b; font-size: 14px; line-height: 1.6; }
-    .tag {
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-size: 19px;
+    }
+
+    .card p {
+      color: #666;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .active {
+      border: 2px solid #315efb;
+    }
+
+    .status {
       display: inline-block;
-      background: #e9f7f3;
-      color: #16856d;
-      padding: 5px 10px;
-      border-radius: 20px;
+      margin-top: 10px;
       font-size: 12px;
+      color: #315efb;
+      font-weight: bold;
     }
-    .notice {
-      background: white;
-      padding: 22px;
-      border-radius: 12px;
-      margin-top: 25px;
-      color: #64748b;
-      line-height: 1.7;
+
+    .coming {
+      opacity: 0.7;
+      cursor: default;
     }
+
     footer {
       text-align: center;
       padding: 30px;
-      color: #94a3b8;
+      color: #999;
       font-size: 13px;
-    }
-    @media (max-width: 600px) {
-      .hero h1 { font-size: 27px; }
     }
   </style>
 </head>
+
 <body>
+
   <header>
-    <div class="logo">Gong<span>Lab</span></div>
+    <div class="header-inner">
+      <h1>GongLab</h1>
+      <p>공기업 취업 연구소</p>
+    </div>
   </header>
 
-  <section class="hero">
-    <h1>공기업 취업, 점수부터 분석하다.</h1>
-    <p>
-      기업마다 다른 필기시험 환산 방식부터<br>
-      역대 합격 커트라인까지 한곳에서 확인하세요.
-    </p>
-  </section>
-
   <main>
-    <h2 class="section-title">주요 서비스</h2>
+    <section class="intro">
+      <h2>공기업 취업, 더 똑똑하게</h2>
+      <p>
+        나의 스펙을 입력하고 기업별 환산점수를 확인해 보세요.
+        GongLab이 공기업 취업 준비를 도와드립니다.
+      </p>
+    </section>
 
-    <div class="cards">
-      <div class="card">
-        <span class="tag">CORE SERVICE</span>
-        <h3>환산점수 계산기</h3>
-        <p>기업별 필기시험 산식에 맞춰 나의 환산점수를 계산합니다.</p>
+    <section class="cards">
+
+      <a href="specs.html" class="card active">
+        <h3>📊 환산점수 계산기</h3>
+        <p>나의 어학성적과 자격증을 입력하고 기업별 환산점수를 계산합니다.</p>
+        <span class="status">계산 시작하기 →</span>
+      </a>
+
+      <div class="card coming">
+        <h3>📈 합격 커트라인</h3>
+        <p>기업별 과거 필기시험 합격 커트라인을 확인합니다.</p>
+        <span class="status">준비 중</span>
       </div>
 
-      <div class="card">
-        <span class="tag">DATA</span>
-        <h3>합격 커트라인</h3>
-        <p>연도별·직렬별 필기시험 합격선을 확인합니다.</p>
+      <div class="card coming">
+        <h3>🏢 기업별 점수 비교</h3>
+        <p>여러 공기업의 환산점수를 한눈에 비교합니다.</p>
+        <span class="status">준비 중</span>
       </div>
 
-      <div class="card">
-        <span class="tag">COMPARISON</span>
-        <h3>기업별 점수 비교</h3>
-        <p>동일한 시험 점수를 여러 공기업의 기준으로 비교합니다.</p>
+      <div class="card coming">
+        <h3>📢 채용정보</h3>
+        <p>공기업 채용 일정과 모집 정보를 확인합니다.</p>
+        <span class="status">준비 중</span>
       </div>
 
-      <div class="card">
-        <span class="tag">INFORMATION</span>
-        <h3>채용 정보</h3>
-        <p>기업별 시험 과목, 배점 및 가산점 정보를 제공합니다.</p>
-      </div>
-    </div>
-
-    <h2 class="section-title">서비스 준비 현황</h2>
-    <div class="notice">
-      GongLab은 공기업 취업 준비생을 위한 서비스입니다.<br>
-      현재 기업별 환산 산식과 합격 커트라인 데이터를 준비하고 있습니다.<br>
-      정확한 공식 자료를 바탕으로 서비스를 제공하겠습니다.
-    </div>
+    </section>
   </main>
 
   <footer>
-    GongLab · 공기업 취업 연구소
+    © 2026 GongLab. All rights reserved.
   </footer>
+
 </body>
 </html>
