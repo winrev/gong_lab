@@ -2,843 +2,225 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>내 스펙 관리 | GongLab</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>기업별 점수 비교 | GongLab</title>
 
-<style>
-* { box-sizing: border-box; }
+  <style>
+    * { box-sizing: border-box; }
 
-body {
-  margin: 0;
-  background: #f5f7fb;
-  color: #202b3c;
-  font-family: Arial, "Noto Sans KR", sans-serif;
-}
+    body {
+      margin: 0;
+      font-family: Arial, "Noto Sans KR", sans-serif;
+      background: #f5f7fb;
+      color: #202b3c;
+    }
 
-header {
-  background: #172b4d;
-  color: white;
-  padding: 20px 7%;
-}
+    header {
+      background: #172b4d;
+      color: white;
+      padding: 20px 7%;
+    }
 
-.logo {
-  font-size: 25px;
-  font-weight: 800;
-}
+    header a {
+      color: white;
+      text-decoration: none;
+      font-size: 25px;
+      font-weight: 800;
+    }
 
-.logo a {
-  color: white;
-  text-decoration: none;
-}
+    header span { color: #65c5ad; }
 
-.logo span { color: #65c5ad; }
+    main {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px 60px;
+    }
 
-.container {
-  max-width: 850px;
-  margin: 40px auto;
-  padding: 0 20px 60px;
-}
+    h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
 
-h1 { font-size: 30px; margin-bottom: 10px; }
+    .description {
+      color: #64748b;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
 
-.subtitle {
-  color: #64748b;
-  line-height: 1.6;
-  margin-bottom: 35px;
-}
+    .table-wrap {
+      overflow-x: auto;
+      background: white;
+      border: 1px solid #e5eaf1;
+      border-radius: 12px;
+    }
 
-.section {
-  background: white;
-  padding: 28px;
-  border-radius: 15px;
-  border: 1px solid #e5eaf1;
-  margin-bottom: 22px;
-}
+    table {
+      width: 100%;
+      min-width: 650px;
+      border-collapse: collapse;
+      text-align: center;
+    }
 
-.section-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 21px;
-  font-weight: 750;
-  margin: 0 0 8px;
-}
+    th, td {
+      padding: 17px 12px;
+      border-bottom: 1px solid #e5eaf1;
+    }
 
-.description {
-  color: #8490a1;
-  font-size: 13px;
-  margin-bottom: 22px;
-}
+    th {
+      background: #f0f3f8;
+      font-weight: 700;
+    }
 
-input, select {
-  width: 100%;
-  padding: 12px 13px;
-  border: 1px solid #dce2eb;
-  border-radius: 9px;
-  background: white;
-  font-size: 15px;
-  color: #263449;
-  outline: none;
-}
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
 
-input:focus, select:focus {
-  border-color: #4b83d5;
-  box-shadow: 0 0 0 3px #4b83d51a;
-}
+    .message {
+      padding: 30px;
+      color: #64748b;
+      text-align: center;
+    }
 
-.field-label {
-  display: block;
-  font-size: 12px;
-  color: #64748b;
-  margin-bottom: 7px;
-}
+    .error {
+      color: #dc2626;
+    }
 
-.job-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-
-.exam-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  gap: 10px;
-  align-items: end;
-}
-
-.add-btn {
-  border: none;
-  background: #2563eb;
-  color: white;
-  padding: 12px 20px;
-  border-radius: 9px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.add-btn:hover { background: #1d4ed8; }
-
-.score-list, .certificate-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.score-item, .certificate-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: #f5f8fc;
-  border: 1px solid #e6ebf2;
-  padding: 15px;
-  border-radius: 10px;
-}
-
-.item-info {
-  display: flex;
-  align-items: center;
-  flex-direction: row;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.item-name {
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.item-value {
-  font-size: 15px;
-  color: #64748b;
-}
-
-.remove-btn {
-  flex-shrink: 0;
-  border: none;
-  background: transparent;
-  color: #e5484d;
-  font-size: 25px;
-  font-weight: 500;
-  line-height: 1;
-  cursor: pointer;
-  padding: 3px 7px;
-  border-radius: 6px;
-}
-
-.remove-btn:hover { background: #feecec; }
-
-.empty-message {
-  text-align: center;
-  color: #a0aaba;
-  font-size: 13px;
-  padding: 22px 10px;
-  background: #f8fafc;
-  border-radius: 9px;
-}
-
-.certificate-search { position: relative; }
-
-.suggestions {
-  display: none;
-  position: absolute;
-  top: calc(100% + 5px);
-  left: 0;
-  right: 0;
-  background: white;
-  border: 1px solid #dce2eb;
-  border-radius: 10px;
-  box-shadow: 0 8px 25px #172b4d18;
-  z-index: 10;
-  max-height: 230px;
-  overflow-y: auto;
-}
-
-.suggestion {
-  padding: 13px 15px;
-  cursor: pointer;
-  font-size: 14px;
-  border-bottom: 1px solid #f0f2f6;
-}
-
-.suggestion:last-child { border-bottom: none; }
-.suggestion:hover { background: #f0f5ff; color: #2563eb; }
-
-.no-result {
-  padding: 15px;
-  color: #94a3b8;
-  font-size: 13px;
-}
-
-.status {
-  color: #16a078;
-  font-size: 12px;
-  margin-top: 12px;
-  min-height: 16px;
-}
-
-.next-area {
-  text-align: center;
-  margin-top: 35px;
-}
-
-.next-btn {
-  width: 100%;
-  padding: 17px;
-  border: none;
-  border-radius: 11px;
-  background: #2563eb;
-  color: white;
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.next-btn:disabled {
-  background: #cbd5e1;
-  color: #64748b;
-  cursor: not-allowed;
-}
-
-.next-help {
-  color: #94a3b8;
-  font-size: 12px;
-  margin-top: 12px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #94a3b8;
-  font-size: 12px;
-}
-
-@media(max-width:600px) {
-  .container { margin-top: 25px; }
-  .section { padding: 20px 16px; }
-  h1 { font-size: 25px; }
-  .job-form, .exam-form { grid-template-columns: 1fr; }
-  .add-btn { width: 100%; }
-}
-</style>
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #94a3b8;
+      font-size: 12px;
+    }
+  </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">
-    <a href="index.html">Gong<span>Lab</span></a>
-  </div>
+  <a href="index.html">Gong<span>Lab</span></a>
 </header>
 
-<div class="container">
+<main>
+  <h1>기업별 점수 비교</h1>
 
-<h1>내 스펙 관리</h1>
-<p class="subtitle">
-  지원 직렬과 보유하고 있는 어학성적 및 자격증을 등록하세요.<br>
-  입력한 정보는 현재 사용 중인 브라우저에 자동 저장됩니다.
-</p>
-
-<section class="section">
-  <h2 class="section-title">지원 직렬</h2>
   <p class="description">
-    본인이 지원하려는 직군과 직렬을 선택해 주세요.
+    입력한 나의 스펙을 바탕으로 기업별 서류전형 환산점수를 비교합니다.
   </p>
 
-  <div class="job-form">
-    <div>
-      <label class="field-label" for="jobGroup">직군</label>
-      <select id="jobGroup">
-        <option value="">직군 선택</option>
-        <option value="사무">사무</option>
-        <option value="기술">기술</option>
-      </select>
-    </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>회사명</th>
+          <th>직렬</th>
+          <th>환산점수</th>
+          <th>커트라인점수</th>
+          <th>합격가능성</th>
+        </tr>
+      </thead>
 
-    <div>
-      <label class="field-label" for="jobMajor">직렬</label>
-      <select id="jobMajor" disabled>
-        <option value="">먼저 직군을 선택하세요</option>
-      </select>
-    </div>
+      <tbody id="company-list">
+        <tr>
+          <td colspan="5" class="message">점수를 계산하고 있습니다.</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
-</section>
-
-<section class="section">
-  <h2 class="section-title">어학성적</h2>
-  <p class="description">
-    시험 종류를 선택하고 보유한 점수 또는 등급을 입력해 주세요.
-  </p>
-
-  <div class="exam-form">
-    <div>
-      <label class="field-label" for="examType">시험 종류</label>
-      <select id="examType">
-        <option value="">시험 선택</option>
-        <option value="toeic">TOEIC (토익)</option>
-        <option value="toeicSpeaking">TOEIC Speaking (토익스피킹)</option>
-        <option value="opic">OPIc (오픽)</option>
-        <option value="teps">TEPS (텝스)</option>
-        <option value="tepsSpeaking">TEPS Speaking (텝스스피킹)</option>
-      </select>
-    </div>
-
-    <div>
-      <label class="field-label" for="examValue">점수 / 등급</label>
-      <div id="valueInputArea">
-        <input type="text" placeholder="먼저 시험을 선택하세요" disabled>
-      </div>
-    </div>
-
-    <button type="button" class="add-btn" id="addExamBtn">+ 추가</button>
-  </div>
-
-  <div class="score-list" id="scoreList">
-    <div class="empty-message">등록된 어학성적이 없습니다.</div>
-  </div>
-</section>
-
-<section class="section">
-  <h2 class="section-title">자격증</h2>
-  <p class="description">
-    자격증명을 검색한 후 목록에서 선택해 주세요.
-    여러 개의 자격증을 등록할 수 있습니다.
-  </p>
-
-  <div class="certificate-search">
-    <input
-      type="text"
-      id="certificateSearch"
-      placeholder="자격증명 검색 (예: 정보처리기사)"
-      autocomplete="off"
-    >
-    <div class="suggestions" id="suggestions"></div>
-  </div>
-
-  <div class="certificate-list" id="certificateList">
-    <div class="empty-message">아직 등록된 자격증이 없습니다.</div>
-  </div>
-</section>
-
-<div class="status" id="saveStatus" aria-live="polite"></div>
-
-<div class="next-area">
-  <button class="next-btn" id="nextBtn" disabled>다음 단계 →</button>
-  <p class="next-help" id="nextHelp">
-    직군, 직렬 및 스펙을 입력하면 다음 단계로 이동할 수 있습니다.
-  </p>
-</div>
-
-</div>
+</main>
 
 <footer>GongLab · 공기업 취업 연구소</footer>
 
-<script src="certificates.js"></script>
+<!-- 기업별 계산 파일 -->
+<script src="js/companies/kogas.js"></script>
+
 <script>
-const STORAGE_KEY = "gonglab_user_specs_v1";
+  const STORAGE_KEY = "gonglab_user_specs_v1";
+  const companyList = document.getElementById("company-list");
 
-const majors = {
-  "사무": ["경영", "경제", "회계"],
-  "기술": ["기계", "전기", "화공", "토목", "건축", "전산"]
-};
+  function showMessage(message, isError = false) {
+    companyList.innerHTML = "";
 
-const examConfig = {
-  toeic: {
-    name: "TOEIC",
-    type: "score",
-    min: 0,
-    max: 990,
-    step: 5,
-    unit: "점"
-  },
-  toeicSpeaking: {
-    name: "TOEIC Speaking",
-    type: "score",
-    min: 0,
-    max: 200,
-    step: 10,
-    unit: "점"
-  },
-  opic: {
-    name: "OPIc",
-    type: "level",
-    levels: ["NL", "NM", "NH", "IL", "IM1", "IM2", "IM3", "IH", "AL"]
-  },
-  teps: {
-    name: "TEPS",
-    type: "score",
-    min: 0,
-    max: 600,
-    step: 1,
-    unit: "점"
-  },
-  tepsSpeaking: {
-    name: "TEPS Speaking",
-    type: "score",
-    min: 0,
-    max: 100,
-    step: 1,
-    unit: "점"
-  }
-};
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
 
-let selectedExams = [];
-let selectedCertificates = [];
+    cell.colSpan = 5;
+    cell.className = isError ? "message error" : "message";
+    cell.textContent = message;
 
-const jobGroup = document.getElementById("jobGroup");
-const jobMajor = document.getElementById("jobMajor");
-
-const examType = document.getElementById("examType");
-const valueInputArea = document.getElementById("valueInputArea");
-const addExamBtn = document.getElementById("addExamBtn");
-const scoreList = document.getElementById("scoreList");
-
-const searchInput = document.getElementById("certificateSearch");
-const suggestions = document.getElementById("suggestions");
-const certificateList = document.getElementById("certificateList");
-
-const saveStatus = document.getElementById("saveStatus");
-const nextBtn = document.getElementById("nextBtn");
-const nextHelp = document.getElementById("nextHelp");
-
-jobGroup.addEventListener("change", function() {
-  const group = this.value;
-
-  jobMajor.innerHTML = "";
-
-  if (!group) {
-    jobMajor.disabled = true;
-    jobMajor.innerHTML = '<option value="">먼저 직군을 선택하세요</option>';
-  } else {
-    jobMajor.disabled = false;
-
-    const first = document.createElement("option");
-    first.value = "";
-    first.textContent = "직렬 선택";
-    jobMajor.appendChild(first);
-
-    majors[group].forEach(name => {
-      const option = document.createElement("option");
-      option.value = name;
-      option.textContent = name;
-      jobMajor.appendChild(option);
-    });
+    row.appendChild(cell);
+    companyList.appendChild(row);
   }
 
-  saveData();
-});
+  function addCompanyRow(companyName, jobMajor, score) {
+    const row = document.createElement("tr");
 
-jobMajor.addEventListener("change", saveData);
+    const values = [
+      companyName,
+      jobMajor,
+      `${Number(score).toFixed(2)}점`,
+      "-",
+      "자료 없음"
+    ];
 
-examType.addEventListener("change", function() {
-  const config = examConfig[this.value];
-  valueInputArea.innerHTML = "";
-
-  if (!config) {
-    const input = document.createElement("input");
-    input.type = "text";
-    input.placeholder = "먼저 시험을 선택하세요";
-    input.disabled = true;
-    valueInputArea.appendChild(input);
-    return;
-  }
-
-  if (config.type === "score") {
-    const input = document.createElement("input");
-    input.type = "number";
-    input.id = "examValue";
-    input.min = config.min;
-    input.max = config.max;
-    input.step = config.step;
-    input.placeholder = `${config.min}~${config.max}점`;
-    valueInputArea.appendChild(input);
-  } else {
-    const select = document.createElement("select");
-    select.id = "examValue";
-
-    const first = document.createElement("option");
-    first.value = "";
-    first.textContent = "등급 선택";
-    select.appendChild(first);
-
-    config.levels.forEach(level => {
-      const option = document.createElement("option");
-      option.value = level;
-      option.textContent = level;
-      select.appendChild(option);
+    values.forEach(value => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
     });
 
-    valueInputArea.appendChild(select);
-  }
-});
-
-addExamBtn.addEventListener("click", function() {
-  const id = examType.value;
-  const config = examConfig[id];
-  const valueInput = document.getElementById("examValue");
-
-  if (!config || !valueInput) {
-    alert("시험 종류를 먼저 선택해 주세요.");
-    return;
+    companyList.appendChild(row);
   }
 
-  const value = valueInput.value.trim();
+  function renderCompanies() {
+    const savedData = localStorage.getItem(STORAGE_KEY);
 
-  if (value === "") {
-    alert("점수 또는 등급을 입력해 주세요.");
-    valueInput.focus();
-    return;
-  }
-
-  if (config.type === "score") {
-    const number = Number(value);
-
-    if (
-      !Number.isFinite(number) ||
-      number < config.min ||
-      number > config.max ||
-      number % config.step !== 0
-    ) {
-      alert(`올바른 점수를 입력해 주세요. (${config.min}~${config.max}, ${config.step}점 단위)`);
-      valueInput.focus();
-      return;
-    }
-  } else if (!config.levels.includes(value)) {
-    alert("올바른 등급을 선택해 주세요.");
-    return;
-  }
-
-  if (selectedExams.some(item => item.id === id)) {
-    alert("이미 등록된 시험입니다. 기존 항목을 삭제한 후 다시 등록해 주세요.");
-    return;
-  }
-
-  selectedExams.push({
-    id: id,
-    name: config.name,
-    value: value,
-    type: config.type,
-    unit: config.unit || ""
-  });
-
-  examType.value = "";
-  examType.dispatchEvent(new Event("change"));
-
-  renderExams();
-  saveData();
-});
-
-function removeExam(id) {
-  selectedExams = selectedExams.filter(item => item.id !== id);
-  renderExams();
-  saveData();
-}
-
-function renderExams() {
-  scoreList.innerHTML = "";
-
-  if (selectedExams.length === 0) {
-    scoreList.innerHTML =
-      '<div class="empty-message">등록된 어학성적이 없습니다.</div>';
-    return;
-  }
-
-  selectedExams.forEach(item => {
-    const row = document.createElement("div");
-    row.className = "score-item";
-
-    const info = document.createElement("div");
-    info.className = "item-info";
-
-    const name = document.createElement("span");
-    name.className = "item-name";
-    name.textContent = item.name;
-
-    const value = document.createElement("span");
-    value.className = "item-value";
-    value.textContent = item.type === "score"
-      ? `${item.value}${item.unit || "점"}`
-      : `${item.value} 등급`;
-
-    info.appendChild(name);
-    info.appendChild(value);
-
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "remove-btn";
-    remove.textContent = "×";
-    remove.setAttribute("aria-label", item.name + " 삭제");
-    remove.addEventListener("click", () => removeExam(item.id));
-
-    row.appendChild(info);
-    row.appendChild(remove);
-    scoreList.appendChild(row);
-  });
-}
-
-searchInput.addEventListener("input", function() {
-  const query = this.value.trim().toLowerCase();
-  suggestions.innerHTML = "";
-
-  if (!query) {
-    suggestions.style.display = "none";
-    return;
-  }
-
-  const results = certificates.filter(name =>
-    name.toLowerCase().includes(query) &&
-    !selectedCertificates.includes(name)
-  );
-
-  if (results.length === 0) {
-    suggestions.innerHTML =
-      '<div class="no-result">일치하는 자격증이 없습니다.</div>';
-  } else {
-    results.forEach(name => {
-      const item = document.createElement("div");
-      item.className = "suggestion";
-      item.textContent = name;
-      item.addEventListener("click", () => addCertificate(name));
-      suggestions.appendChild(item);
-    });
-  }
-
-  suggestions.style.display = "block";
-});
-
-function addCertificate(name) {
-  if (!certificates.includes(name) || selectedCertificates.includes(name)) {
-    return;
-  }
-
-  selectedCertificates.push(name);
-  searchInput.value = "";
-  suggestions.style.display = "none";
-
-  renderCertificates();
-  saveData();
-  searchInput.focus();
-}
-
-function removeCertificate(name) {
-  selectedCertificates = selectedCertificates.filter(item => item !== name);
-  renderCertificates();
-  saveData();
-}
-
-function renderCertificates() {
-  certificateList.innerHTML = "";
-
-  if (selectedCertificates.length === 0) {
-    certificateList.innerHTML =
-      '<div class="empty-message">아직 등록된 자격증이 없습니다.</div>';
-    return;
-  }
-
-  selectedCertificates.forEach(name => {
-    const row = document.createElement("div");
-    row.className = "certificate-item";
-
-    const title = document.createElement("span");
-    title.className = "item-name";
-    title.textContent = name;
-
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "remove-btn";
-    remove.textContent = "×";
-    remove.setAttribute("aria-label", name + " 삭제");
-    remove.addEventListener("click", () => removeCertificate(name));
-
-    row.appendChild(title);
-    row.appendChild(remove);
-    certificateList.appendChild(row);
-  });
-}
-
-document.addEventListener("click", function(event) {
-  if (!event.target.closest(".certificate-search")) {
-    suggestions.style.display = "none";
-  }
-});
-
-function saveData() {
-  const data = {
-    jobGroup: jobGroup.value,
-    jobMajor: jobMajor.value,
-    languageScores: selectedExams,
-    certificates: selectedCertificates
-  };
-
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    saveStatus.textContent = "✓ 입력 내용이 자동 저장되었습니다.";
-  } catch(error) {
-    saveStatus.textContent = "저장에 실패했습니다. 브라우저 저장공간을 확인해 주세요.";
-  }
-
-  updateNextButton();
-}
-
-function loadData() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-
-    if (!saved) {
-      renderExams();
-      renderCertificates();
-      updateNextButton();
+    if (!savedData) {
+      showMessage("입력된 성적이 없습니다. 내 스펙 관리에서 먼저 입력해 주세요.");
       return;
     }
 
-    if (saved.jobGroup && majors[saved.jobGroup]) {
-      jobGroup.value = saved.jobGroup;
-      jobGroup.dispatchEvent(new Event("change"));
+    let userSpecs;
 
-      if (majors[saved.jobGroup].includes(saved.jobMajor)) {
-        jobMajor.value = saved.jobMajor;
+    try {
+      userSpecs = JSON.parse(savedData);
+    } catch (error) {
+      showMessage("저장된 성적 데이터를 읽을 수 없습니다.", true);
+      return;
+    }
+
+    if (!userSpecs.jobGroup || !userSpecs.jobMajor) {
+      showMessage("지원 직군과 직렬을 먼저 선택해 주세요.");
+      return;
+    }
+
+    try {
+      if (typeof KOGAS === "undefined") {
+        throw new Error("kogas.js 파일을 불러오지 못했습니다.");
       }
-    }
 
-    if (Array.isArray(saved.languageScores)) {
-      selectedExams = saved.languageScores.filter(item => {
-        if (!item || !examConfig[item.id]) return false;
+      // specs.html에서 저장한 전체 데이터를 기업 계산 파일에 전달
+      const result = KOGAS.calculate(userSpecs);
 
-        const config = examConfig[item.id];
+      if (!result || !Number.isFinite(Number(result.totalScore))) {
+        throw new Error("환산점수 계산 결과가 올바르지 않습니다.");
+      }
 
-        if (config.type !== item.type) return false;
+      companyList.innerHTML = "";
 
-        if (config.type === "score") {
-          const number = Number(item.value);
-          return Number.isFinite(number) &&
-            number >= config.min &&
-            number <= config.max &&
-            number % config.step === 0;
-        }
-
-        return config.levels.includes(item.value);
-      });
-    } else if (saved.exams) {
-      Object.keys(examConfig).forEach(id => {
-        const value = saved.exams[id];
-        const config = examConfig[id];
-
-        if (value === undefined || value === null || String(value).trim() === "") {
-          return;
-        }
-
-        if (config.type === "score") {
-          const number = Number(value);
-
-          if (
-            !Number.isFinite(number) ||
-            number < config.min ||
-            number > config.max ||
-            number % config.step !== 0
-          ) return;
-        } else if (!config.levels.includes(value)) {
-          return;
-        }
-
-        selectedExams.push({
-          id: id,
-          name: config.name,
-          value: String(value),
-          type: config.type,
-          unit: config.unit || ""
-        });
-      });
-    }
-
-    if (Array.isArray(saved.certificates)) {
-      selectedCertificates = saved.certificates.filter(item =>
-        certificates.includes(item)
+      addCompanyRow(
+        KOGAS.name,
+        userSpecs.jobMajor,
+        result.totalScore
       );
+
+    } catch (error) {
+      console.error("기업별 점수 계산 오류:", error);
+      showMessage("점수 계산 중 오류가 발생했습니다. 개발자 도구(F12)를 확인해 주세요.", true);
     }
-
-  } catch(error) {
-    console.error("저장 데이터 불러오기 오류", error);
   }
 
-  renderExams();
-  renderCertificates();
-  updateNextButton();
-}
-
-function updateNextButton() {
-  const hasJob = jobGroup.value !== "" && jobMajor.value !== "";
-
-  const hasSpecs =
-    selectedExams.length > 0 ||
-    selectedCertificates.length > 0;
-
-  const canProceed = hasJob && hasSpecs;
-
-  nextBtn.disabled = !canProceed;
-
-  if (!hasJob) {
-    nextHelp.textContent = "직군과 직렬을 먼저 선택해 주세요.";
-  } else if (!hasSpecs) {
-    nextHelp.textContent = "어학성적 또는 자격증을 하나 이상 입력해 주세요.";
-  } else {
-    nextHelp.textContent = "입력한 정보를 확인했다면 다음 단계로 진행하세요.";
-  }
-}
-
-nextBtn.addEventListener("click", function() {
-  saveData();
-
-  if (this.disabled) return;
-
-  alert("스펙 입력이 완료되었습니다.\n기업 선택 화면은 다음 단계에서 연결할 예정입니다.");
-});
-
-loadData();
-examType.dispatchEvent(new Event("change"));
+  renderCompanies();
 </script>
 
 </body>
