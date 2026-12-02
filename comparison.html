@@ -7,104 +7,66 @@
   <title>기업별 점수 비교 | GongLab</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background-color: #f5f7fa;
+      background: #f7f8fa;
       color: #222;
     }
 
     header {
-      background-color: white;
       padding: 20px 40px;
-      border-bottom: 1px solid #e5e7eb;
+      background: white;
+      border-bottom: 1px solid #ddd;
     }
 
-    .logo {
+    header a {
+      color: #222;
+      text-decoration: none;
       font-size: 24px;
       font-weight: bold;
-      color: #2563eb;
-      text-decoration: none;
     }
 
     main {
-      max-width: 1200px;
+      max-width: 1100px;
       margin: 50px auto;
-      padding: 0 24px;
+      padding: 0 20px;
     }
 
     h1 {
-      font-size: 28px;
       margin-bottom: 10px;
     }
 
     .description {
       color: #666;
       margin-bottom: 30px;
-      line-height: 1.6;
-    }
-
-    .table-container {
-      background-color: white;
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-      overflow-x: auto;
     }
 
     table {
       width: 100%;
-      min-width: 850px;
       border-collapse: collapse;
+      background: white;
       text-align: center;
     }
 
+    th, td {
+      padding: 16px 10px;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
     th {
-      background-color: #f1f5f9;
-      color: #333;
+      background: #f0f2f5;
       font-weight: bold;
-      padding: 16px 12px;
-      border-bottom: 1px solid #ddd;
-      white-space: nowrap;
     }
 
-    td {
-      padding: 16px 12px;
-      border-bottom: 1px solid #eee;
-      height: 55px;
+    .empty-message {
+      padding: 30px;
+      color: #777;
     }
 
-    tbody tr:hover {
-      background-color: #f8fafc;
-    }
-
-    td:first-child {
-      font-weight: 600;
-      text-align: left;
-      white-space: nowrap;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        padding: 18px 20px;
-      }
-
-      main {
-        margin-top: 30px;
-        padding: 0 15px;
-      }
-
-      h1 {
-        font-size: 23px;
-      }
-
-      .table-container {
-        padding: 12px;
-      }
+    .error-message {
+      color: #d33;
+      padding: 20px;
     }
   </style>
 </head>
@@ -112,49 +74,93 @@
 <body>
 
   <header>
-    <a href="index.html" class="logo">GongLab</a>
+    <a href="index.html">GongLab</a>
   </header>
 
   <main>
     <h1>기업별 점수 비교</h1>
-
     <p class="description">
-      나의 스펙을 바탕으로 공기업별 환산점수와 합격선을 비교해 보세요.
+      입력한 성적을 바탕으로 기업별 서류전형 환산점수를 비교합니다.
     </p>
 
-    <div class="table-container">
-      <table>
-        <thead>
-          <tr>
-            <th>회사명</th>
-            <th>내 환산점수</th>
-            <th>직렬</th>
-            <th>커트라인점수</th>
-            <th>합격가능성</th>
-          </tr>
-        </thead>
+    <table>
+      <thead>
+        <tr>
+          <th>회사명</th>
+          <th>직렬</th>
+          <th>환산점수</th>
+          <th>커트라인점수</th>
+          <th>합격가능성</th>
+        </tr>
+      </thead>
 
-        <tbody>
-          <tr><td>인천국제공항공사</td><td></td><td></td><td></td><td></td></tr>
-          <tr><td>한국마사회</td><td></td><td></td><td></td><td></td></tr>
-          <tr><td>한국가스공사</td><td></td><td></td><td></td><td></td></tr>
-          <tr><td>한국공항공사</td><td></td><td></td><td></td><td></td></tr>
-          <tr><td>한국전력공사</td><td></td><td></td><td></td><td></td></tr>
-          <tr><td>한국도로공사</td><td></td><td></td><td></td><td></td></tr>
-          <tr><td>한국철도공사</td><td></td><td></td><td></td><td></td></tr>
-          <tr><td>서울교통공사</td><td></td><td></td><td></td><td></td></tr>
-          <tr><td>부산교통공사</td><td></td><td></td><td></td><td></td></tr>
-          <tr><td>한국남동발전</td><td></td><td></td><td></td><td></td></tr>
-          <tr><td>한국중부발전</td><td></td><td></td><td></td><td></td></tr>
-          <tr><td>한국서부발전</td><td></td><td></td><td></td><td></td></tr>
-          <tr><td>한국남부발전</td><td></td><td></td><td></td><td></td></tr>
-          <tr><td>한국동서발전</td><td></td><td></td><td></td><td></td></tr>
-          <tr><td>한국수력원자력</td><td></td><td></td><td></td><td></td></tr>
-          <tr><td>한전KPS</td><td></td><td></td><td></td><td></td></tr>
-        </tbody>
-      </table>
-    </div>
+      <tbody id="company-list">
+        <tr>
+          <td colspan="5" class="empty-message">
+            점수를 계산하고 있습니다.
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </main>
+
+  <!-- 기업별 계산 파일 -->
+  <script src="js/companies/kogas.js"></script>
+
+  <script>
+    const companyList = document.getElementById("company-list");
+
+    // 성적표 페이지에서 저장한 사용자 데이터 불러오기
+    const STORAGE_KEY = "gonglab_user_specs_v1";
+    const userSpecs = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+    companyList.innerHTML = "";
+
+    // 입력한 성적이 없는 경우
+    if (!userSpecs) {
+      companyList.innerHTML = `
+        <tr>
+          <td colspan="5" class="empty-message">
+            입력된 성적이 없습니다. 성적표를 먼저 작성해주세요.
+          </td>
+        </tr>
+      `;
+    } else {
+      try {
+        // 한국가스공사 환산점수 계산
+        const result = KOGAS.calculate(userSpecs);
+
+        // 직렬 표시
+        const jobType = userSpecs.jobGroup === "기술"
+          ? userSpecs.major
+          : userSpecs.jobGroup;
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+          <td>${KOGAS.name}</td>
+          <td>${jobType}</td>
+          <td>${result.totalScore.toFixed(2)}점</td>
+          <td>-</td>
+          <td>자료 없음</td>
+        `;
+
+        companyList.appendChild(row);
+
+      } catch (error) {
+        console.error("점수 계산 오류:", error);
+
+        companyList.innerHTML = `
+          <tr>
+            <td colspan="5" class="error-message">
+              점수 계산 중 오류가 발생했습니다.
+              개발자 도구(F12)에서 오류를 확인해주세요.
+            </td>
+          </tr>
+        `;
+      }
+    }
+  </script>
 
 </body>
 </html>
